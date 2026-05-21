@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOLAPUR DIVISION QUARTER DETAILS</title>
+    <style>
+        :root { --rail-blue: #003399; --rail-red: #d32f2f; --bg: #f8fafc; --border: #e2e8f0; --text: #1e293b; --primary: #dc2626; --text-muted: #6b7280; }
+        body { font-family: 'Segoe UI', Roboto, Arial, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 20px; }
+        .container { max-width: 1400px; margin: 0 auto; }
+        
+        /* HEADING CARD STYLE */
+        header { 
+            text-align: center; 
+            margin-bottom: 25px; 
+            background: var(--rail-blue); 
+            padding: 25px 20px; 
+            border-radius: 12px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15); 
+            border: 1px solid rgba(255,255,255,0.1); 
+        }
+        header h1 { 
+            margin: 0; 
+            color: #ffffff; 
+            font-size: 1.8rem; 
+            font-weight: 900; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+        }
+        header .sub-line { 
+            display: block; 
+            color: #fde047; 
+            font-weight: bold; 
+            font-size: 1.1rem; 
+            margin-top: 6px; 
+        }
+        
+        .nav-wrap { display: flex; justify-content: center; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+        .nav-btn { padding: 12px 24px; border: 1px solid var(--border); background: white; cursor: pointer; font-weight: 700; color: #64748b; border-radius: 8px; text-transform: uppercase; transition: 0.2s; flex: 1 1 auto; text-align: center; }
+        .nav-btn.active { background: var(--rail-red); color: white; border-color: var(--rail-red); }
+        
+        .glass-panel { background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        
+        .table-scroll { overflow-x: auto; overflow-y: auto; max-height: 600px; border: 1px solid var(--border); border-radius: 8px; margin-top: 10px; width: 100%; box-sizing: border-box; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0; background: white; table-layout: auto; word-wrap: break-word; }
+        
+        /* Sticky Table Headers */
+        #mainTable th { 
+            text-align: center !important; 
+            background: var(--rail-blue) !important; 
+            color: white !important; 
+            padding: 12px 6px; 
+            font-size: 0.8rem; 
+            border-right: 1px solid #cbd5e1; 
+            border-bottom: 2px solid #cbd5e1; 
+            text-transform: uppercase; 
+            position: sticky; 
+            top: 0; 
+            z-index: 10; 
+        }
+        #mainTable th:last-child { border-right: none; }
+        #mainTable td { text-align: left !important; padding: 6px 8px; height: 45px; border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; font-size: 0.8rem; vertical-align: middle; white-space: normal; }
+        #mainTable td:last-child { border-right: none; }
+        
+        .center-col { text-align: center !important; }
+        .date-cell { white-space: nowrap !important; text-align: center !important; font-weight: bold; min-width: 80px; }
+
+        .badge-vacant { background-color: #22c55e; color: white; padding: 4px 10px; border-radius: 4px; font-weight: bold; display: inline-block; }
+        .badge-occupied { background-color: #ef4444; color: white; padding: 4px 10px; border-radius: 4px; font-weight: bold; display: inline-block; }
+        .wait-type { display: inline-flex; padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: 700; background: transparent; color: inherit; }
+
+        /* Accordion Structure Styles (Screen Only) */
+        .accordion-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
+        .accordion-item { border: 1px solid var(--border); border-radius: 8px; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.05); position: relative; }
+        
+        .accordion-item.acc-Initial { border-left: 5px solid #22c55e; }
+        .accordion-item.acc-Change { border-left: 5px solid #f97316; }
+        .accordion-item.acc-Refusal { border-left: 5px solid #a855f7; }
+        .accordion-item.acc-Cancel { border-left: 5px solid #ef4444; }
+
+        .acc-Initial .wait-type { background: #dcfce7; color: #16a34a; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
+        .acc-Change .wait-type { background: #ffedd5; color: #ea580c; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
+        .acc-Refusal .wait-type { background: #f3e8ff; color: #9333ea; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
+        .acc-Cancel .wait-type { background: #fee2e2; color: #dc2626; padding: 4px 10px; border-radius: 4px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
+
+        .accordion-header { 
+            display: grid; 
+            grid-template-columns: 110px 80px 1.2fr 2fr 1.5fr 100px; 
+            align-items: stretch; 
+            background: #f8fafc; 
+            cursor: pointer; 
+            user-select: none; 
+            transition: background 0.15s ease-in-out;
+            position: sticky; 
+            top: 0; 
+            z-index: 10;
+            border-radius: 8px; 
+        }
+        
+        .accordion-header:hover { background: #f1f5f9; }
+        .accordion-item.active .accordion-header { background: #e2e8f0; border-bottom: 2px solid #cbd5e1; border-radius: 8px 8px 0 0; }
+        
+        .acc-cell {
+            padding: 10px 12px;
+            border-right: 2px solid #cbd5e1; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text);
+            line-height: 1.3;
+        }
+        .acc-cell:last-child { border-right: none; }
+        .acc-cell.acc-center { align-items: center; text-align: center; }
+        .acc-cell-lbl { font-size: 0.65rem; font-weight: 900; color: var(--rail-blue); text-transform: uppercase; margin-bottom: 3px; }
+        
+        .accordion-content { display: none; padding: 20px; background: white; grid-template-columns: repeat(3, 1fr); gap: 25px; border-radius: 0 0 8px 8px; }
+        .accordion-item.active .accordion-content { display: grid; }
+        
+        .accordion-sec { display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; }
+        .accordion-sec h3 { margin: 0 0 6px 0; font-size: 0.95rem; color: var(--rail-blue); border-bottom: 2px solid #cbd5e1; padding-bottom: 6px; text-transform: uppercase; font-weight: 800; }
+        .accordion-item-row { display: flex; flex-direction: column; gap: 2px; }
+        .accordion-item-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+        .accordion-item-val { color: var(--text); font-weight: 600; word-break: break-word; }
+        
+        .caste-rect { background-color: #d32f2f; color: white; padding: 3px 10px; border-radius: 4px; font-weight: bold; display: inline-block; font-size: 0.75rem; text-align: center; }
+        .doc-link-item { display: inline-flex; align-items: center; gap: 6px; font-weight: bold; text-decoration: none; padding: 6px 12px; border-radius: 6px; border: 1px solid #cbd5e1; width: fit-content; transition: 0.2s; font-size: 0.75rem; background: #f8fafc; }
+        .doc-link-item:hover { background: #e2e8f0; }
+
+        /* Hidden Print Table Structure for Screen */
+        #printWaitingTable { display: none; }
+
+        .f-group { display: flex; flex-direction: column; }
+        .f-group label { font-size: 0.7rem; font-weight: 800; color: var(--rail-blue); margin-bottom: 5px; text-transform: uppercase; }
+        select, input, textarea { padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; background: #fff; width: 100%; box-sizing: border-box; }
+        .filter-row-1 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 15px; }
+        .filter-row-2 { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 15px; align-items: flex-end; border-top: 1px solid var(--border); padding-top: 15px; }
+        
+        .section { display: none; } .section.active { display: block; }
+        .form-container { max-width: 1200px; margin: 0 auto; text-transform: uppercase; }
+        #waiting-tab .form-container { max-width: 100%; } 
+        
+        .section-label { display: block; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 12px; margin-top: 20px; }
+        .chip-group-row { display: flex; background: #fff; border: 2px solid #e5e7eb; border-radius: 12px; overflow: hidden; margin-bottom: 15px; }
+        .chip-item { flex: 1; position: relative; }
+        .chip-item input { position: absolute; opacity: 0; cursor: pointer; }
+        .chip-item label { display: block; padding: 14px 5px; text-align: center; cursor: pointer; font-weight: 600; color: #1f2937; font-size: 0.8rem; }
+        .chip-item input:checked + label { background: var(--rail-blue); color: white; }
+        .divider { width: 2px; height: 35px; background: #e5e7eb; align-self: center; }
+        
+        .input-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 15px; }
+        .upload-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 10px; }
+        .preference-block { background: #f1f5f9; padding: 15px; border-radius: 12px; border: 1px solid #cbd5e1; margin-bottom: 15px; position: relative; }
+        .pref-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; border-bottom: 1px solid #cbd5e1; padding-bottom: 5px; }
+        .pref-title { font-size: 0.75rem; font-weight: 800; color: var(--rail-blue); }
+        .type-checkbox-row { display: flex; gap: 5px; background: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 5px; }
+        .type-check-item { flex: 1; } .type-check-item input { display: none; }
+        .type-check-item label { display: block; padding: 8px 2px; text-align: center; border-radius: 4px; cursor: pointer; font-size: 0.7rem; font-weight: bold; color: var(--rail-blue); border: 1px solid #e2e8f0; }
+        .type-check-item input:checked + label { background: var(--rail-blue); color: white; border-color: var(--rail-blue); }
+        .quarter-item-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+        .btn-del { background: var(--rail-red); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 0.7rem; font-weight: bold; display: none; }
+        .btn-add-pref { background: #10b981; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .submit-btn { width: 100%; background: var(--rail-blue); color: white; padding: 16px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 25px; text-transform: uppercase; }
+        .btn-reset { background-color: var(--rail-red); color: white; border: none; padding: 0 40px; border-radius: 6px; font-weight: 800; cursor: pointer; height: 40px; }
+        .btn-print { background: #475569; color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; cursor: pointer; margin-right: 15px; }
+        
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; z-index: 1000; }
+        .modal-content { background: white; padding: 30px 50px; border-radius: 12px; text-align: center; box-shadow: 0 10px 25px rgba(0,0,0,0.3); border-top: 6px solid var(--rail-blue); }
+        .modal-content h2 { color: #16a34a; font-size: 1.5rem; margin-top: 0; text-transform: uppercase; }
+        .modal-btn { background: var(--rail-blue); color: white; padding: 12px 25px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem; margin-top: 15px; }
+
+        /* FLAT TABLE FORMAT FOR PRINTING */
+        @media print {
+            @page { size: A4 landscape; margin: 10mm; }
+            body * { visibility: hidden; }
+            #waiting-tab, #waiting-tab * { visibility: visible; color: black !important; background: transparent !important; }
+            #waiting-tab { position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 0; }
+            
+            /* Hide Accordion UI elements on print */
+            .accordion-wrap, .chip-group-row, .btn-print, .nav-wrap, header, .section-label { display: none !important; }
+            
+            /* Show Flat Table Format */
+            #printWaitingTable { display: table !important; width: 100%; border-collapse: collapse; margin-top: 10px; }
+            #printWaitingTable th { text-align: center !important; background: #f1f5f9 !important; padding: 8px 4px; font-size: 9pt; border: 1px solid black !important; text-transform: uppercase; color: black !important; }
+            #printWaitingTable td { text-align: left !important; padding: 4px 6px; height: 45px; border: 1px solid black !important; font-size: 9pt; vertical-align: middle; white-space: normal; color: black !important; }
+            #printWaitingTable .center-col { text-align: center !important; }
+            #printWaitingTable .date-cell { white-space: nowrap !important; text-align: center !important; font-weight: bold; }
+            
+            /* Force exact print configurations */
+            .glass-panel { border: none !important; box-shadow: none !important; padding: 0 !important; }
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="modal-overlay" id="successModal">
+    <div class="modal-content">
+        <h2>APPLICATION SUBMITTED</h2>
+        <button class="modal-btn" onclick="document.getElementById('successModal').style.display='none'">OK</button>
+    </div>
+</div>
+
+<div class="container">
+    <header>
+        <h1>SOLAPUR DIVISION QUARTER DETAILS</h1>
+        <span class="sub-line">(DUDHANI TO WADSINGE)</span>
+    </header>
+
+    <div class="nav-wrap">
+        <button class="nav-btn active" onclick="showTab('search', this)">Search Quarters</button>
+        <button class="nav-btn" onclick="showTab('form', this)">Application Form</button>
+        <button class="nav-btn" onclick="showTab('waiting', this)">Waiting List</button>
+    </div>
+
+    <div id="search-tab" class="section active">
+        <div class="glass-panel">
+            <div class="filter-row-1">
+                <div class="f-group"><label>Station</label><select id="search_station" onchange="runCascade('search', 'station')"></select></div>
+                <div class="f-group"><label>Colony</label><select id="search_colony" onchange="runCascade('search', 'colony')"></select></div>
+                <div class="f-group"><label>Type</label><select id="search_type" onchange="runCascade('search', 'type')"></select></div>
+                <div class="f-group"><label>Building</label><select id="search_bldg" onchange="runCascade('search', 'bldg')"></select></div>
+                <div class="f-group"><label>Quarter</label><select id="search_qrno" onchange="runCascade('search', 'qrno')"></select></div>
+                <div class="f-group"><label>Floor</label><select id="search_floor" onchange="applySearchFilters()"></select></div>
+            </div>
+            <div class="filter-row-2">
+                <div class="f-group"><label>Search Name / PF Number</label><input type="text" id="nameSearch" onkeyup="applySearchFilters()" placeholder="Enter name or PF..."></div>
+                <div class="f-group"><label>Department</label><select id="search_dept" onchange="applySearchFilters()"></select></div>
+                <div class="f-group">
+                    <label>Status</label>
+                    <select id="search_status" onchange="applySearchFilters()">
+                        <option value="none" selected disabled>Select Status</option>
+                        <option value="All">All Status</option>
+                        <option value="Vacant">Vacant</option>
+                        <option value="Occupied">Occupied</option>
+                    </select>
+                </div>
+                <button class="btn-reset" onclick="resetAll()">Reset Filters</button>
+            </div>
+        </div>
+        
+        <div id="empty-state" style="text-align:center; padding:40px; color:#64748b; font-weight:bold;">Select Status option to see the records.</div>
+        
+        <div id="resultsArea" style="display:none;">
+            <div style="display:flex; justify-content:flex-end; margin-bottom:8px; padding-right:5px;">
+                <span id="search-count" style="font-size:0.9rem; color:var(--text-muted); font-weight:bold;">Total Records: 0</span>
+            </div>
+            <div class="table-scroll">
+                <table id="mainTable">
+                    <thead><tr><th>Name</th><th>PF Number</th><th>Station</th><th>Colony</th><th>Dept</th><th>Bldg</th><th>Type</th><th>Qtr</th><th>Floor</th><th>Status</th><th>Date</th><th>Remark</th></tr></thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="form-tab" class="section">
+        <div class="glass-panel form-container">
+            <form id="appForm">
+                <span class="section-label">Application Type</span>
+                <div class="chip-group-row">
+                    <div class="chip-item"><input type="radio" id="initial" name="q_category" value="Initial" onclick="handleTypeChange()" required checked><label for="initial">Initial</label></div>
+                    <div class="divider"></div>
+                    <div class="chip-item"><input type="radio" id="change" name="q_category" value="Change" onclick="handleTypeChange()" required><label for="change">Change</label></div>
+                    <div class="divider"></div>
+                    <div class="chip-item"><input type="radio" id="refusal" name="q_category" value="Refusal" onclick="handleTypeChange()" required><label for="refusal">Refusal</label></div>
+                    <div class="divider"></div>
+                    <div class="chip-item"><input type="radio" id="cancel" name="q_category" value="Cancel" onclick="handleTypeChange()" required><label for="cancel">Cancel</label></div>
+                </div>
+
+                <span class="section-label">Employee Details</span>
+                <div class="input-row">
+                    <div class="f-group"><label>Station (Working)</label><select name="emp_station" id="form_station" required onchange="runFormStationChange()"></select></div>
+                    <div class="f-group"><label>Employee Name</label><input type="text" name="empName" required></div>
+                    <div class="f-group">
+                        <label>Designation</label>
+                        <select name="desig" required>
+                            <option value="">Select Designation</option>
+                            <option value="ASST (SSE/TMD/SUR)">ASST (SSE/TMD/SUR)</option>
+                            <option value="ASST (SSE/Bridge/SUR)">ASST (SSE/Bridge/SUR)</option>
+                            <option value="ASST (SSE/Work/SUR)">ASST (SSE/Work/SUR)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="input-row">
+                    <div class="f-group"><label>Department</label><select name="dept" id="form_dept" required></select></div>
+                    <div class="f-group"><label>PF Number</label><input type="text" name="pf_no" required></div>
+                    <div class="f-group"><label>HRMS ID</label><input type="text" name="hrms_id" required></div>
+                </div>
+
+                <div class="input-row">
+                    <div class="f-group"><label>Mobile Number</label><input type="text" name="mobile" maxlength="10" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required></div>
+                    <div class="f-group"><label>Basic Pay</label><input type="text" name="basic_pay" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required></div>
+                    <div class="f-group"><label>Grade pay</label><input type="text" name="grade_pay" oninput="this.value = this.value.replace(/[^0-9]/g, '')" required></div>
+                </div>
+
+                <span class="section-label">Caste Category</span>
+                <div class="chip-group-row">
+                    <div class="chip-item"><input type="radio" id="sc" name="caste" value="SC" required><label for="sc">SC</label></div>
+                    <div class="divider"></div>
+                    <div class="chip-item"><input type="radio" id="st" name="caste" value="ST" required><label for="st">ST</label></div>
+                    <div class="divider"></div>
+                    <div class="chip-item"><input type="radio" id="obc" name="caste" value="OBC" required><label for="obc">OBC</label></div>
+                    <div class="divider"></div>
+                    <div class="chip-item"><input type="radio" id="general" name="caste" value="General" required><label for="general">General</label></div>
+                </div>
+
+                <div id="quarterLogicSection">
+                    <div id="currentQuarterWrapper" style="display:none; margin-bottom: 20px; padding: 15px; border: 2px solid #cbd5e1; border-radius: 12px; background: #fff;">
+                        <span class="section-label" style="margin-top:0;">Current Quarter Details</span>
+                        <div class="quarter-item-grid">
+                            <div class="f-group"><label>Colony</label><select name="curr_colony" id="curr_colony" onchange="runCascade('curr', 'colony')"></select></div>
+                            <div class="f-group"><label>Type</label><select name="curr_type" id="curr_type" onchange="runCascade('curr', 'type')"></select></div>
+                            <div class="f-group"><label>Building</label><select name="curr_bldg" id="curr_bldg" onchange="runCascade('curr', 'bldg')"></select></div>
+                            <div class="f-group"><label>Quarter No</label><select name="curr_qrno" id="curr_qrno" onchange="runCascade('curr', 'qrno')"></select></div>
+                            <div class="f-group"><label>Floor</label><select name="curr_floor" id="curr_floor"></select></div>
+                        </div>
+                    </div>
+
+                    <div id="remarksWrapper" style="display:none; margin-bottom: 20px;">
+                        <span class="section-label">Reason / Remarks</span>
+                        <textarea name="remarks" id="form_remarks" placeholder="Enter reason here..."></textarea>
+                    </div>
+
+                    <div id="preferredQuarterWrapper" style="display:none;">
+                        <span class="section-label">Preferred Location</span>
+                        <div id="preferencesContainer"></div>
+                        <button type="button" class="btn-add-pref" id="addPrefBtn" onclick="addPreferenceRow()">+ Add Another Preference</button>
+                    </div>
+                </div>
+
+                <span class="section-label">Upload Documents</span>
+                <div class="upload-row">
+                    <div class="f-group"><label>Allotment Letter (Required)</label><input type="file" name="upload_letter" accept=".pdf, .jpg, .jpeg" required></div>
+                    <div class="f-group"><label>Medical</label><input type="file" name="upload_medical" accept=".pdf, .jpg, .jpeg"></div>
+                    <div class="f-group"><label>Other</label><input type="file" name="upload_other" accept=".pdf, .jpg, .jpeg"></div>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Application</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="waiting-tab" class="section">
+        <div class="glass-panel form-container">
+            <div class="section-header" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <span class="section-label" style="margin:0;">Filter Waiting List</span>
+                <div>
+                    <button onclick="window.print()" class="btn-print">🖨️ Print Table</button>
+                    <span id="waiting-count" style="font-size:0.9rem; color:var(--text-muted); font-weight:bold;"></span>
+                </div>
+            </div>
+            
+            <div class="chip-group-row">
+                <div class="chip-item"><input type="radio" id="wait_all" name="wait_filter" value="All" checked onclick="filterWaitingList('All')"><label for="wait_all">All</label></div>
+                <div class="divider"></div>
+                <div class="chip-item"><input type="radio" id="wait_initial" name="wait_filter" value="Initial" onclick="filterWaitingList('Initial')"><label for="wait_initial">Initial</label></div>
+                <div class="divider"></div>
+                <div class="chip-item"><input type="radio" id="wait_change" name="wait_filter" value="Change" onclick="filterWaitingList('Change')"><label for="wait_change">Change</label></div>
+                <div class="divider"></div>
+                <div class="chip-item"><input type="radio" id="wait_refusal" name="wait_filter" value="Refusal" onclick="filterWaitingList('Refusal')"><label for="wait_refusal">Refusal</label></div>
+                <div class="divider"></div>
+                <div class="chip-item"><input type="radio" id="wait_cancel" name="wait_filter" value="Cancel" onclick="filterWaitingList('Cancel')"><label for="wait_cancel">Cancel</label></div>
+            </div>
+
+            <div id="waitingAccordionContainer" class="accordion-wrap"></div>
+
+            <table id="printWaitingTable">
+                <thead>
+                    <tr>
+                        <th>Application Type</th>
+                        <th>Sr. No.</th>
+                        <th>Station</th>
+                        <th>Name of Employee</th>
+                        <th>Designation</th>
+                        <th>Date</th>
+                        <th>Current Quarter</th>
+                        <th>Preference 1</th>
+                        <th>Preference 2</th>
+                        <th>Preference 3</th>
+                        <th>Mobile</th>
+                        <th>PF Number</th>
+                        <th>HRMS ID</th>
+                        <th>Documents</th> 
+                    </tr>
+                </thead>
+                <tbody id="printWaitingTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<script>
+    const SCRIPT_URL_POST = "https://script.google.com/macros/s/AKfycbx_qGCNuiYJeihKhXr0FAFQ9-c__2VQF2Fl6eZRxWocXqcw59KsnZStCr0-3TGP94H7og/exec"; 
+    const SEARCH_API = "https://script.google.com/macros/s/AKfycby1rZViYfAP9UlVifc2eKAx0VFaX2ehUGfZ-_SBq8H2jN4oiyB8kYg8qZTtcboXrAts5g/exec";
+
+    let MASTER_DATA = [];
+    let WAITING_MASTER_DATA = [];
+
+    window.onload = () => {
+        fetch(SEARCH_API).then(res => res.json()).then(data => {
+            MASTER_DATA = data;
+            const stations = [...new Set(data.map(item => item.col3))].filter(Boolean).sort();
+            populateDropdown('search_station', stations, "Select Station");
+            populateDropdown('form_station', stations, "Select Station");
+            const depts = [...new Set(data.map(item => item.col5))].filter(Boolean).sort();
+            populateDropdown('search_dept', depts, "Select Dept");
+            populateDropdown('form_dept', depts, "Select Dept");
+            addPreferenceRow();
+            handleTypeChange();
+            
+            applySearchFilters();
+        });
+
+        fetchWaitingList();
+    };
+
+    function showTab(name, btn) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(name + '-tab').classList.add('active');
+        btn.classList.add('active');
+        if(name === 'waiting') fetchWaitingList();
+    }
+
+    async function fetchWaitingList() {
+        const container = document.getElementById('waitingAccordionContainer');
+        const printTbody = document.getElementById('printWaitingTableBody');
+        try {
+            container.innerHTML = '<div style="text-align:center; padding:30px; font-weight:bold;">Loading waiting records...</div>';
+            if(printTbody) printTbody.innerHTML = '<tr><td colspan="14" style="text-align:center;">Loading...</td></tr>';
+            
+            const response = await fetch(SCRIPT_URL_POST + "?action=getWaitingList");
+            const data = await response.json();
+            WAITING_MASTER_DATA = Array.isArray(data) ? data : (data.data || []);
+            
+            const activeFilter = document.querySelector('input[name="wait_filter"]:checked').value;
+            filterWaitingList(activeFilter);
+        } catch (error) {
+            container.innerHTML = '<div style="text-align:center; color:red; padding:30px; font-weight:bold;">Failed to load records.</div>';
+        }
+    }
+
+    /* EXCLUSIVE SINGLE ACCORDION OPEN LOGIC */
+    function toggleAccordion(headerEl) {
+        const currentItem = headerEl.closest('.accordion-item');
+        const isActive = currentItem.classList.contains('active');
+        
+        document.querySelectorAll('.accordion-item').forEach(item => {
+            item.classList.remove('active');
+        });
+        
+        if (!isActive) {
+            currentItem.classList.add('active');
+        }
+    }
+
+    function filterWaitingList(category) {
+        const container = document.getElementById('waitingAccordionContainer');
+        const printTbody = document.getElementById('printWaitingTableBody');
+        const countSpan = document.getElementById('waiting-count');
+
+        let filteredData = WAITING_MASTER_DATA;
+        if (category !== 'All') {
+            filteredData = WAITING_MASTER_DATA.filter(d => {
+                const appTypeVal = String(d['APPLICATION TYPE'] || "").toLowerCase();
+                return appTypeVal === category.toLowerCase();
+            });
+        }
+
+        if (countSpan) countSpan.innerText = `Total Records: ${filteredData.length}`;
+
+        if (filteredData.length === 0) {
+            container.innerHTML = '<div style="text-align:center; padding:20px;">No records found.</div>';
+            if(printTbody) printTbody.innerHTML = '<tr><td colspan="14" style="text-align:center;">No records found.</td></tr>';
+            return;
+        }
+
+        // 1. POPULATE SCREEN ACCORDION VIEW
+        container.innerHTML = filteredData.map((item, index) => {
+            const dynamicSrNo = index + 1;
+            let type = item['APPLICATION TYPE'] || "-";
+
+            let regDate = "-";
+            if (item['APPLICATION DATE']) {
+                const d = new Date(item['APPLICATION DATE']);
+                if (!isNaN(d.getTime())) {
+                    regDate = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
+                }
+            }
+            
+            const isValid = (val) => val && String(val).trim() !== "" && String(val).trim() !== "-";
+
+            const buildRow = (label, val) => isValid(val) ? `<div class="accordion-item-row"><span class="accordion-item-label">${label}:</span><span class="accordion-item-val">${val}</span></div>` : "";
+            const buildCasteRow = (val) => isValid(val) ? `<div class="accordion-item-row"><span class="accordion-item-label">Caste:</span><div><span class="caste-rect">${val}</span></div></div>` : "";
+            const buildRemarkRow = (val) => isValid(val) ? `<div class="accordion-item-row" style="margin-top: 5px;"><span class="accordion-item-label">Remark / Reason:</span><span class="accordion-item-val" style="color: var(--rail-red); font-weight:700;">${val}</span></div>` : "";
+            const buildDocRow = (label, link, linkText, color, icon) => isValid(link) ? `<div class="accordion-item-row"><span class="accordion-item-label">${label}:</span><span class="accordion-item-val"><a href="${link}" target="_blank" class="doc-link-item" style="color:${color};">${icon} ${linkText}</a></span></div>` : "";
+
+            let casteVal = item['CASTE'] || item['Caste'] || "";
+            let basicPayVal = item['BASIC PAY'] || item['BASIC_PAY'] || item['Basic Pay'] || "";
+            let gradePayVal = item['GRADE PAY'] || item['GRADE_PAY'] || item['Grade Pay'] || "";
+            
+            let remarkVal = "";
+            for (let key in item) {
+                if (key.toUpperCase().includes("REMARK") || key.toUpperCase().includes("REASON")) {
+                    if (isValid(item[key])) {
+                        remarkVal = item[key];
+                        break;
+                    }
+                }
+            }
+
+            let empHtml = buildRow("Mobile", item['MOBILE']) + 
+                          buildRow("PF Number", item['PF']) + 
+                          buildRow("HRMS ID", item['HRMS ID'] || item['HRMS']) + 
+                          buildRow("Grade Pay", gradePayVal) + 
+                          buildRow("Basic Pay", basicPayVal) + 
+                          buildCasteRow(casteVal);
+            let empSection = empHtml ? `<div class="accordion-sec"><h3>Employee Details</h3>${empHtml}</div>` : "";
+
+            let qtrHtml = buildRow("Current Quarter", item['CURRENT QUARTER DETAILS']) + 
+                          buildRow("Preference 1", item['PEFERENCE']) + 
+                          buildRow("Preference 2", item['PEFERENCE 2']) + 
+                          buildRow("Preference 3", item['PEFERENCE 3']) + 
+                          buildRemarkRow(remarkVal);
+            let qtrSection = qtrHtml ? `<div class="accordion-sec"><h3>Quarter Details</h3>${qtrHtml}</div>` : "";
+
+            let docsHtml = buildDocRow("Application Form", item['APPLICATION FORM'], "View Application", "blue", "📄") + 
+                           buildDocRow("Medical File", item['MEDICAL'], "View Medical", "red", "➕") + 
+                           buildDocRow("Other", item['OTHER'], "View Other Document", "green", "📁");
+            let docsSection = docsHtml ? `<div class="accordion-sec"><h3>Documents</h3>${docsHtml}</div>` : "";
+
+            return `
+            <div class="accordion-item acc-${type}">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <div class="acc-cell acc-center" style="justify-content:center;"><span class="wait-type">${type}</span></div>
+                    <div class="acc-cell acc-center"><span class="acc-cell-lbl">SR. NO</span><span style="font-size:1.1rem; color:var(--rail-blue);">${dynamicSrNo}</span></div>
+                    <div class="acc-cell"><span class="acc-cell-lbl">STATION</span>${item['STATION'] || "-"}</div>
+                    <div class="acc-cell"><span class="acc-cell-lbl">NAME OF EMPLOYEE</span>${item['NAME OF EMPLOYEE'] || "-"}</div>
+                    <div class="acc-cell"><span class="acc-cell-lbl">DESIGNATION</span>${item['DESIGNATION'] || "-"}</div>
+                    <div class="acc-cell acc-center"><span class="acc-cell-lbl">DATE</span>${regDate}</div>
+                </div>
+                <div class="accordion-content">
+                    ${empSection}
+                    ${qtrSection}
+                    ${docsSection}
+                </div>
+            </div>`;
+        }).join('');
+
+        // 2. POPULATE PRINT VIEW TABLE (FLAT TABLE FORMAT)
+        if(printTbody) {
+            printTbody.innerHTML = filteredData.map((item, index) => {
+                const dynamicSrNo = index + 1;
+                let type = item['APPLICATION TYPE'] || "-";
+
+                let regDate = "-";
+                if (item['APPLICATION DATE']) {
+                    const d = new Date(item['APPLICATION DATE']);
+                    if (!isNaN(d.getTime())) {
+                        regDate = `${String(d.getDate()).padStart(2, '0')}-${String(d.getMonth() + 1).padStart(2, '0')}-${d.getFullYear()}`;
+                    }
+                }
+                
+                let docLinks = [];
+                if (item['APPLICATION FORM'] && item['APPLICATION FORM'] !== "-") docLinks.push(`[App]`);
+                if (item['MEDICAL'] && item['MEDICAL'] !== "-") docLinks.push(`[Med]`);
+                if (item['OTHER'] && item['OTHER'] !== "-") docLinks.push(`[Other]`);
+                let docCell = docLinks.length > 0 ? docLinks.join(" ") : "-";
+
+                return `
+                <tr>
+                    <td class="center-col"><span class="wait-type">${type}</span></td>
+                    <td class="center-col" style="font-weight:bold; color:var(--rail-blue);">${dynamicSrNo}</td>
+                    <td>${item['STATION'] || "-"}</td>
+                    <td style="font-weight:bold;">${item['NAME OF EMPLOYEE'] || "-"}</td>
+                    <td>${item['DESIGNATION'] || "-"}</td>
+                    <td class="date-cell">${regDate}</td>
+                    <td>${item['CURRENT QUARTER DETAILS'] || "-"}</td>
+                    <td>${item['PEFERENCE'] || "-"}</td>
+                    <td>${item['PEFERENCE 2'] || "-"}</td>
+                    <td>${item['PEFERENCE 3'] || "-"}</td>
+                    <td>${item['MOBILE'] || "-"}</td>
+                    <td>${item['PF'] || "-"}</td>
+                    <td>${item['HRMS ID'] || item['HRMS'] || "-"}</td>
+                    <td class="center-col">${docCell}</td> 
+                </tr>`;
+            }).join('');
+        }
+    }
+
+    function handleTypeChange() {
+        const typeVal = document.querySelector('input[name="q_category"]:checked')?.value;
+        const currWrap = document.getElementById('currentQuarterWrapper');
+        const prefWrap = document.getElementById('preferredQuarterWrapper');
+        const remWrap = document.getElementById('remarksWrapper');
+
+        currWrap.style.display = 'none'; prefWrap.style.display = 'none'; remWrap.style.display = 'none';
+
+        if(typeVal === "Initial") {
+            prefWrap.style.display = 'block'; resetToSinglePreference(); updatePreferenceLayout(true);
+        } else {
+            if (typeVal === "Change") { currWrap.style.display = 'block'; prefWrap.style.display = 'block'; }
+            else if (typeVal === "Refusal") { currWrap.style.display = 'block'; remWrap.style.display = 'block'; }
+            else if (typeVal === "Cancel") { currWrap.style.display = 'block'; }
+            updatePreferenceLayout(false);
+        }
+        updatePreferenceUI();
+    }
+
+    function updatePreferenceLayout(isInitial) {
+        document.querySelectorAll('.preference-block').forEach(block => {
+            const initUI = block.querySelector('.initial-ui'), stdUI = block.querySelector('.standard-ui'), grid = block.querySelector('.quarter-item-grid');
+            if(isInitial) { initUI.style.display = 'contents'; stdUI.style.display = 'none'; grid.style.gridTemplateColumns = '1fr 2fr'; }
+            else { initUI.style.display = 'none'; stdUI.style.display = 'contents'; grid.style.gridTemplateColumns = 'repeat(5, 1fr)'; }
+        });
+    }
+
+    function resetToSinglePreference() {
+        const blocks = document.getElementById('preferencesContainer').querySelectorAll('.preference-block');
+        for(let i = 1; i < blocks.length; i++) blocks[i].remove();
+    }
+
+    function addPreferenceRow() {
+        const container = document.getElementById('preferencesContainer');
+        if(container.querySelectorAll('.preference-block').length >= 3) return;
+        const rowId = 'pref_' + Date.now();
+        const div = document.createElement('div');
+        div.className = 'preference-block'; div.id = rowId;
+        div.innerHTML = `
+            <div class="pref-header"><span class="pref-title">Preference</span><button type="button" class="btn-del" onclick="removePreferenceRow('${rowId}')">X Delete</button></div>
+            <div class="quarter-item-grid">
+                <div class="f-group"><label>Colony</label><select name="choice_colony[]" class="sel-colony" onchange="runCascadeDynamic(this, 'colony')"></select></div>
+                <div class="initial-ui" style="display:none;"><div class="f-group"><label>Type Selection</label><div class="type-checkbox-row">
+                    ${['I','II','III','IV','V'].map(t => `<div class="type-check-item"><input type="checkbox" name="type_init[]" value="Type ${t}" id="t${t}_${rowId}"><label for="t${t}_${rowId}">Type ${t}</label></div>`).join('')}
+                </div></div></div>
+                <div class="standard-ui" style="display:none;">
+                    <div class="f-group"><label>Type</label><select name="choice_type[]" class="sel-type" onchange="runCascadeDynamic(this, 'type')"></select></div>
+                    <div class="f-group"><label>Building</label><select name="choice_bldg[]" class="sel-bldg" onchange="runCascadeDynamic(this, 'bldg')"></select></div>
+                    <div class="f-group"><label>Quarter No</label><select name="choice_qrno[]" class="sel-qrno" onchange="runCascadeDynamic(this, 'qrno')"></select></div>
+                    <div class="f-group"><label>Floor</label><select name="choice_floor[]" class="sel-floor"></select></div>
+                </div>
+            </div>`;
+        container.appendChild(div);
+        const stVal = document.getElementById('form_station').value;
+        if(stVal) populateDropdownDirect(div.querySelector('.sel-colony'), [...new Set(MASTER_DATA.filter(d => d.col3 === stVal).map(d => d.col4))].sort(), "Select Colony");
+        
+        const typeVal = document.querySelector('input[name="q_category"]:checked')?.value;
+        updatePreferenceLayout(typeVal === "Initial");
+        updatePreferenceUI();
+    }
+
+    function removePreferenceRow(rowId) { document.getElementById(rowId).remove(); updatePreferenceUI(); }
+
+    function updatePreferenceUI() {
+        const rows = document.querySelectorAll('.preference-block'), typeVal = document.querySelector('input[name="q_category"]:checked')?.value;
+        rows.forEach((row, idx) => { 
+            row.querySelector('.pref-title').innerText = rows.length > 1 ? `Preference #${idx + 1}` : 'Preference'; 
+            row.querySelector('.btn-del').style.display = rows.length > 1 ? 'block' : 'none'; 
+        });
+        document.getElementById('addPrefBtn').style.display = (typeVal === "Change" && rows.length < 3) ? 'block' : 'none';
+    }
+
+    function populateDropdown(id, values, label) {
+        const el = document.getElementById(id); if(!el) return;
+        el.innerHTML = `<option value="">${label}</option>` + values.map(v => `<option value="${v}">${v}</option>`).join('');
+    }
+
+    function populateDropdownDirect(el, values, label) {
+        if(!el) return;
+        el.innerHTML = `<option value="">${label}</option>` + values.map(v => `<option value="${v}">${v}</option>`).join('');
+    }
+
+    function runCascadeDynamic(el, level) {
+        const block = el.closest('.preference-block');
+        const stVal = document.getElementById('form_station').value;
+        const col = block.querySelector('.sel-colony').value;
+        const typ = block.querySelector('.sel-type')?.value;
+        const bld = block.querySelector('.sel-bldg')?.value;
+        const qr = block.querySelector('.sel-qrno')?.value;
+        
+        if (level === 'colony') populateDropdownDirect(block.querySelector('.sel-type'), [...new Set(MASTER_DATA.filter(d => d.col3 === stVal && d.col4 === col).map(d => d.col7))].sort(), "Select Type");
+        else if (level === 'type') populateDropdownDirect(block.querySelector('.sel-bldg'), [...new Set(MASTER_DATA.filter(d => d.col3 === stVal && d.col4 === col && d.col7 === typ).map(d => d.col6))].sort(), "Select Bldg");
+        else if (level === 'bldg') populateDropdownDirect(block.querySelector('.sel-qrno'), [...new Set(MASTER_DATA.filter(d => d.col3 === stVal && d.col4 === col && d.col7 === typ && String(d.col6) === String(bld)).map(d => d.col8))].sort(), "Select Qtr");
+        else if (level === 'qrno') populateDropdownDirect(block.querySelector('.sel-floor'), [...new Set(MASTER_DATA.filter(d => d.col3 === stVal && d.col4 === col && d.col7 === typ && String(d.col6) === String(bld) && String(d.col8) === String(qr)).map(d => d.col9))].sort(), "Select Floor");
+    }
+
+    function runFormStationChange() {
+        const st = document.getElementById('form_station').value;
+        const cols = [...new Set(MASTER_DATA.filter(d => d.col3 === st).map(d => d.col4))].sort();
+        document.querySelectorAll('.sel-colony').forEach(sel => populateDropdownDirect(sel, cols, "Select Colony"));
+        populateDropdown('curr_colony', cols, "Select Colony");
+    }
+
+    function runCascade(group, level) {
+        const pre = group === 'curr' ? 'curr_' : 'search_';
+        const st = group === 'curr' ? document.getElementById('form_station').value : document.getElementById(pre + 'station').value;
+        const col = document.getElementById(pre + 'colony').value;
+        const typ = document.getElementById(pre + 'type').value;
+        const bld = document.getElementById(pre + 'bldg').value;
+        const qr = document.getElementById(pre + 'qrno').value;
+
+        if (level === 'station') { 
+            ['type','bldg','qrno','floor'].forEach(l => populateDropdown(pre + l, [], "Select "+l)); 
+            populateDropdown(pre + 'colony', [...new Set(MASTER_DATA.filter(d => d.col3 === st).map(d => d.col4))].filter(Boolean).sort(), "Select Colony"); 
+        }
+        else if (level === 'colony') { 
+            ['bldg','qrno','floor'].forEach(l => populateDropdown(pre + l, [], "Select "+l)); 
+            populateDropdown(pre + 'type', [...new Set(MASTER_DATA.filter(d => d.col3 === st && d.col4 === col).map(d => d.col7))].filter(Boolean).sort(), "Select Type"); 
+        }
+        else if (level === 'type') { 
+            ['qrno','floor'].forEach(l => populateDropdown(pre + l, [], "Select "+l)); 
+            populateDropdown(pre + 'bldg', [...new Set(MASTER_DATA.filter(d => d.col3 === st && d.col4 === col && d.col7 === typ).map(d => d.col6))].filter(Boolean).sort(), "Select Bldg"); 
+        }
+        else if (level === 'bldg') { 
+            populateDropdown(pre + 'floor', [], "Select Floor"); 
+            populateDropdown(pre + 'qrno', [...new Set(MASTER_DATA.filter(d => d.col3 === st && d.col4 === col && d.col7 === typ && String(d.col6) === String(bld)).map(d => d.col8))].filter(Boolean).sort(), "Select Qtr"); 
+        }
+        else if (level === 'qrno') {
+            populateDropdown(pre + 'floor', [...new Set(MASTER_DATA.filter(d => d.col3 === st && d.col4 === col && d.col7 === typ && String(d.col6) === String(bld) && String(d.col8) === String(qr)).map(d => d.col9))].filter(Boolean).sort(), "Select Floor");
+        }
+        if (group === 'search') applySearchFilters();
+    }
+
+    function applySearchFilters() {
+        const statusVal = document.getElementById('search_status').value;
+
+        if (!statusVal || statusVal === "none") {
+            document.getElementById('empty-state').innerText = 'Select Status option to see the records.';
+            document.getElementById('empty-state').style.display = 'block'; 
+            document.getElementById('resultsArea').style.display = 'none';
+            return;
+        }
+
+        const txt = document.getElementById('nameSearch').value.toLowerCase();
+        let data = MASTER_DATA;
+        const f = { col3: 'search_station', col4: 'search_colony', col7: 'search_type', col6: 'search_bldg', col8: 'search_qrno', col9: 'search_floor', col5: 'search_dept' };
+        
+        Object.keys(f).forEach(k => { 
+            const v = document.getElementById(f[k]).value; 
+            if(v) data = data.filter(d => String(d[k]||"") === String(v)); 
+        });
+
+        if (statusVal !== "All") {
+            data = data.filter(d => String(d.col11||"") === String(statusVal)); 
+        }
+        
+        if (txt) data = data.filter(d => (d.col0||"").toLowerCase().includes(txt) || (d.col2||"").toLowerCase().includes(txt));
+        
+        if (data.length > 0) {
+            document.getElementById('empty-state').style.display = 'none'; 
+            document.getElementById('resultsArea').style.display = 'block';
+            document.getElementById('search-count').innerText = `Total Records: ${data.length}`;
+            document.getElementById('tableBody').innerHTML = data.map(item => {
+                let s = item.col11 || '-', c = s === 'Vacant' ? 'badge-vacant' : (s === 'Occupied' ? 'badge-occupied' : '');
+                return `<tr><td>${item.col0||'-'}</td><td>${item.col2||'-'}</td><td>${item.col3||'-'}</td><td>${item.col4||'-'}</td><td>${item.col5||'-'}</td><td>${item.col6||'-'}</td><td>${item.col7||'-'}</td><td>${item.col8||'-'}</td><td>${item.col9||'-'}</td><td><span class="${c}">${s}</span></td><td>${item.col12||'-'}</td><td>${item.col13||'-'}</td></tr>`;
+            }).join('');
+        } else {
+            document.getElementById('empty-state').innerText = 'No records found matching the filters.';
+            document.getElementById('empty-state').style.display = 'block'; 
+            document.getElementById('resultsArea').style.display = 'none';
+        }
+    }
+
+    function resetAll() { 
+        document.querySelectorAll('#search-tab select, #search-tab input').forEach(el => {
+            if(el.id === 'search_status') el.value = "none";
+            else el.value = "";
+        }); 
+        applySearchFilters();
+    }
+
+    document.getElementById('appForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const btn = document.querySelector('.submit-btn'); 
+        btn.innerText = "Submitting..."; 
+        btn.disabled = true;
+        
+        const formData = new FormData(this);
+        const payload = {};
+        
+        formData.forEach((v, k) => { 
+            if (!(v instanceof File) && !k.includes('[]')) {
+                payload[k] = v; 
+            }
+        });
+
+        const category = document.querySelector('input[name="q_category"]:checked').value;
+
+        if(category === "Initial") {
+            const checkedBoxes = document.querySelectorAll('.preference-block input[type="checkbox"]:checked');
+            if(checkedBoxes.length === 0) {
+                alert("Please select at least one Preference Type (e.g., Type I, Type II).");
+                btn.innerText = "Submit Application";
+                btn.disabled = false;
+                return;
+            }
+        }
+
+        let prefs = [];
+        document.querySelectorAll('.preference-block').forEach((block) => {
+            let col = block.querySelector('.sel-colony') ? block.querySelector('.sel-colony').value : "";
+            
+            if(category === "Initial") {
+                let types = []; 
+                block.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => types.push(cb.value));
+                
+                if (types.length > 0) {
+                    let typeString = types.join(', ');
+                    if (col !== "") {
+                        prefs.push(`${col} (${typeString})`);
+                    } else {
+                        prefs.push(typeString); 
+                    }
+                }
+            } else {
+                if(col !== "") {
+                    prefs.push(`${col}, Type (${block.querySelector('.sel-type')?.value || "-"}), Bldg (${block.querySelector('.sel-bldg')?.value || "-"}), Qtr (${block.querySelector('.sel-qrno')?.value || "-"}), Flr (${block.querySelector('.sel-floor')?.value || "-"})`);
+                }
+            }
+        });
+
+        payload.pref1 = prefs[0] || "-"; 
+        payload.pref2 = prefs[1] || "-"; 
+        payload.pref3 = prefs[2] || "-";
+        
+        let curr_col = document.getElementById('curr_colony') ? document.getElementById('curr_colony').value : "";
+        payload.curr_qtr_full = curr_col ? `${curr_col}, Type (${document.getElementById('curr_type').value || "-"}), Bldg (${document.getElementById('curr_bldg').value || "-"}), Qtr (${document.getElementById('curr_qrno').value || "-"}), Flr (${document.getElementById('curr_floor').value || "-"})` : "-";
+        
+        let remarksData = document.getElementById('form_remarks') ? document.getElementById('form_remarks').value.trim().toUpperCase() : "";
+        payload.remarks = remarksData !== "" ? remarksData : "-";
+        
+        const toB64 = f => new Promise((res) => { if (!f || f.size === 0) return res(""); const r = new FileReader(); r.readAsDataURL(f); r.onload = () => res({ base64: r.result.split(',')[1], name: f.name, mimeType: f.type }); });
+        
+        try {
+            payload.upload_letter = await toB64(formData.get('upload_letter')); 
+            payload.upload_medical = await toB64(formData.get('upload_medical')); 
+            payload.upload_other = await toB64(formData.get('upload_other'));
+            
+            const resp = await fetch(SCRIPT_URL_POST, { method: 'POST', body: JSON.stringify(payload) });
+            const res = await resp.json();
+            
+            if(res.status === 'success') { 
+                document.getElementById('successModal').style.display = 'flex'; 
+                this.reset(); 
+                handleTypeChange(); 
+                fetchWaitingList(); 
+            } else { 
+                alert("Error: " + res.message); 
+            }
+        } catch (err) { 
+            alert("Submission failed. Check network."); 
+        } finally { 
+            btn.innerText = "Submit Application"; 
+            btn.disabled = false; 
+        }
+    });
+</script>
+</body>
+</html>
